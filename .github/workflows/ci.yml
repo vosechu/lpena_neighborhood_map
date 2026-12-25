@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   scan_ruby:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -26,7 +26,7 @@ jobs:
         run: bin/brakeman --no-pager
 
   lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -41,7 +41,7 @@ jobs:
         run: bin/rubocop -f github
 
   test_unit:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     env:
       RAILS_ENV: test
       CI: true
@@ -62,7 +62,7 @@ jobs:
         run: bin/rspec --tag type:model --tag type:service --tag type:mailer --tag type:serializer --format documentation
 
   test_request:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     env:
       RAILS_ENV: test
       CI: true
@@ -86,7 +86,7 @@ jobs:
         run: bin/rspec --tag type:request --format documentation
 
   test_feature:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     env:
       RAILS_ENV: test
       CI: true
