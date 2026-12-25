@@ -78,6 +78,23 @@ end
 
 Capybara.javascript_driver = :chrome_with_console
 
+# Capybara 3.40.0 resets Chrome between tests with Storage.clearDataForOrigin
+# and origin '*', which Chrome 158+ rejects as an invalid URL. Clear cookies
+# with Network.clearBrowserCookies instead; the app doesn't use web storage.
+# Remove once Capybara ships a fix.
+module ChromeResetOriginWorkaround
+  private
+
+  def execute_cdp(cmd, params = {})
+    if cmd == 'Storage.clearDataForOrigin' && params[:origin] == '*'
+      return super('Network.clearBrowserCookies')
+    end
+
+    super
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeResetOriginWorkaround)
+
 # Capybara performance optimizations
 Capybara.configure do |config|
   config.default_max_wait_time = 5  # Reduce from default 2 seconds to 5 for stability, but not too high
