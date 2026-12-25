@@ -1,7 +1,7 @@
 source 'https://rubygems.org'
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem 'rails', '~> 8.0.2'
+gem 'rails', '~> 8.1.4', '>= 8.1.4.1'
 
 # Keep the patched YAML parser active; rdoc 8 no longer pulls psych into the bundle,
 # which would fall back to the older copy that ships with Ruby.
