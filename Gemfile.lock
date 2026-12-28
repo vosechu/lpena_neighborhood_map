@@ -80,7 +80,7 @@ GEM
       uri (>= 0.13.1)
     addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
-    amazing_print (1.8.1)
+    amazing_print (3.0.0)
     ast (2.4.3)
     avo (3.35.15)
       actionview (>= 6.1)
